@@ -1,0 +1,38 @@
+// CartService.js
+// Modul inti pengelolaan keranjang belanja PesenMakan.
+
+export class CartService {
+  constructor() {
+    this.items = [];
+  }
+
+  addItem(product, qty = 1) {
+    const existing = this.items.find((i) => i.id === product.id);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      this.items.push({ ...product, qty });
+    }
+  }
+
+  removeItem(productId) {
+    this.items = this.items.filter((i) => i.id !== productId);
+  }
+
+  updateQty(productId, qty) {
+    const item = this.items.find((i) => i.id === productId);
+    if (item) item.qty = qty;
+  }
+
+  calculateTotal() {
+    const subtotal = this.items.reduce(
+      (sum, item) => sum + item.price * item.qty,
+      0
+    );
+    return subtotal;
+  }
+
+  clear() {
+    this.items = [];
+  }
+}
