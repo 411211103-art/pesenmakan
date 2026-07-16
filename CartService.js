@@ -29,7 +29,8 @@ export class CartService {
       (sum, item) => sum + item.price * item.qty,
       0
     );
-    return subtotal;
+    const discount = subtotal >= 100000 ? subtotal * 0.1 : 0;
+    return subtotal - discount;
   }
 
   clear() {
