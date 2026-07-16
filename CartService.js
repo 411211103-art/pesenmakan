@@ -29,6 +29,9 @@ export class CartService {
       (sum, item) => sum + item.price * item.qty,
       0
     );
+    if (this.items.some((item) => item.qty <= 0)) {
+      throw new Error("Jumlah produk tidak valid, periksa kembali keranjang");
+    }
     return subtotal;
   }
 
